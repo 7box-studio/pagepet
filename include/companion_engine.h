@@ -13,12 +13,14 @@ class CompanionEngine {
   static constexpr uint32_t kMinPageSeconds = 15;
   static constexpr uint32_t kMaxPageSeconds = 300;
   static constexpr uint32_t kFlushIntervalMs = 600000;
+  static constexpr uint16_t kDefaultDailyGoal = 5;
   static constexpr size_t kRecordSize = kStateRecordSize;
 
   /** @brief Credit an eligible forward page after the initial anchor event.
+   * Keep daily_goal stable within a local day. Zero uses the default.
    *  @return True when a page earned XP.
    */
-  bool onPageTurn(const PageTurnEvent& event);
+  bool onPageTurn(const PageTurnEvent& event, uint16_t daily_goal = kDefaultDailyGoal);
   /** @brief Reset the page anchor and session count when reading begins.
    * Pass the current monotonic time so a changed session count can be flushed.
    */

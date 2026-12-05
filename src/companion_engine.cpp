@@ -5,8 +5,6 @@
 namespace companion {
 namespace {
 
-constexpr uint16_t kPagesForDay = 5;
-
 template <typename T> void incrementUnlessMax(T& value) {
   if (value < std::numeric_limits<T>::max()) ++value;
 }
@@ -36,7 +34,7 @@ bool CompanionEngine::selectCharacter(CharacterClass character) {
   return true;
 }
 
-bool CompanionEngine::onPageTurn(const PageTurnEvent& event) {
+bool CompanionEngine::onPageTurn(const PageTurnEvent& event, uint16_t daily_goal) {
   // A redraw of the current logical page is not a new reading anchor.
   if (has_anchor_ && event.book_id == anchor_book_ &&
       event.page_index == anchor_page_) return false;
@@ -67,7 +65,7 @@ bool CompanionEngine::onPageTurn(const PageTurnEvent& event) {
         state_.day_pages = 0;
       }
       incrementUnlessMax(state_.day_pages);
-      if (state_.day_pages >= kPagesForDay &&
+      if (state_.day_pages >= (daily_goal ? daily_goal : kDefaultDailyGoal) &&
           state_.last_qualified_day != event.local_day) {
         state_.streak_days =
             (state_.last_qualified_day == event.local_day - 1)

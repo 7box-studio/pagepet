@@ -51,6 +51,17 @@ int main() {
   assert(restored.state().streak_days == 1);
   assert(restored.state().day_pages == 5);
   assert(restored.state().session_pages == 5);
+
+  CompanionEngine custom;
+  assert(!custom.onPageTurn(turn(1, 0, 20001), 2));
+  assert(custom.onPageTurn(turn(2, 15000, 20001), 2));
+  assert(custom.state().streak_days == 0);
+  assert(custom.onPageTurn(turn(3, 30000, 20001), 2));
+  assert(custom.state().streak_days == 1);
+  for (uint32_t page = 4; page <= 9; ++page) {
+    assert(custom.onPageTurn(turn(page, page * 15000, 20002), 6));
+    assert(custom.state().streak_days == (page < 9 ? 1 : 2));
+  }
   assert(levelForXp(0) == 1);
   assert(levelForXp(UINT32_MAX) == 99);
   assert(moodAt(restored.state(),

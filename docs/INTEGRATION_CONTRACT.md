@@ -7,8 +7,9 @@ be a thin translation layer around `CompanionEngine`.
 ## Startup and restore
 
 1. Construct one `CompanionEngine` instance for the device session.
-2. Read exactly `CompanionEngine::kRecordSize` bytes from the PagePet save
-   location.
+2. Read the `CompanionEngine::kRecordSize` byte engine record from the PagePet
+   save. The firmware may store calendar marks, accessories, and goal settings
+   alongside it in the same validated save.
 3. Call `decode()`. If validation fails, keep a default state and treat the
    next successful commit as a new valid save.
 4. Call `beginSession(monotonic_ms)` when a reading session starts. This resets
@@ -38,6 +39,11 @@ only when it is the next page of the same book and arrives 15–300 seconds afte
 the previous anchor. Invalid events still become the new anchor, allowing the
 reader to recover after a jump or book change. A redraw of the same logical
 page is ignored without moving the anchor.
+
+Pass the goal for the event's local day as the second argument to
+`onPageTurn(event, daily_goal)`. The default is five credited pages. Keep the
+goal fixed for the local day. PagePet Reader stores a changed goal on the
+microSD card and applies it from the following local day.
 
 ## Persistence lifecycle
 

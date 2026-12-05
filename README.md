@@ -1,8 +1,8 @@
-# PagePet for PagePet Reader
+# PagePet
 
-**A reading-powered virtual companion for PagePet Reader, a standalone FreeInk-based firmware project.**
+**The reading companion engine for [PagePet Reader](https://github.com/7box-studio/pagepet-reader).**
 
-PagePet is an independent project by 7box-studio. The idea is simple: reading helps a small pixel companion grow. The game stays out of the way while a book is open, and the companion can appear on a dedicated screen or the E-Ink sleep screen.
+PagePet is an independent project by 7box-studio. Reading helps a small pixel companion grow. In PagePet Reader, the companion has its own screen with a reading calendar, an adjustable daily goal, and unlockable accessories.
 
 ## Status
 
@@ -10,7 +10,7 @@ This repository contains a device-independent C++ gameplay core. It validates pa
 
 PagePet Reader is a separate firmware project built on the [FreeInk SDK](https://github.com/Free-Ink/freeink-sdk). The library stays independent of device storage, display, and input code; those responsibilities belong to the firmware adapter. Firmware updates are required for runtime changes and compatibility fixes, while the companion save remains on the SD card.
 
-English is the initial game language. Gameplay state contains no display text, so other languages can be added without changing saved data.
+PagePet Reader displays the companion in English and Russian. Gameplay saves contain no localized text.
 
 ## Code layout
 

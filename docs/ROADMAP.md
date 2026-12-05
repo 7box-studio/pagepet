@@ -10,10 +10,9 @@ noted.
 - Confirmed forward page changes award XP; button presses and invalid jumps do
   not.
 - Levels, mood, reading streaks, three achievements, and a character choice.
-- Fantasy artwork and English UI first.
-- A companion screen inside the reader is the first device UI target.
-- Sleep-screen rendering, cute animals, equipment progression, and online
-  features are post-MVP until the firmware integration is understood.
+- A companion screen with a reading calendar, adjustable page goal, and
+  unlockable accessories.
+- English and Russian interface text in the reader.
 
 ## Delivery phases
 
@@ -29,8 +28,8 @@ noted.
 6. **Release packaging** — release gates, firmware build
    instructions, SD-card assets, installation/recovery guide, changelog, and
    a landing page that links to a verified firmware image.
-7. **Post-MVP** — sleep-screen support, additional art styles, equipment, and
-   further language support.
+7. **Post-MVP** — sleep-screen support, additional art styles, and further
+   language support. The reader roadmap tracks the calendar and accessories.
 
 ## Current checkpoint
 

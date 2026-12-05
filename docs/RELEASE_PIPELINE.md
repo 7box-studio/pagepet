@@ -7,16 +7,17 @@ does not protect an installed game from an incompatible firmware image.
 
 The PagePet gameplay core and the firmware adapter evolve together. The core
 must remain device-independent; hardware, storage, display, input, and update
-logic belong to PagePet Reader. Do not make a release depend on an upstream
-reader project accepting a plugin or event hook.
+logic belong to PagePet Reader.
 
 ## Source and release flow
 
 1. Pin the FreeInk SDK and PagePet core revisions in the PagePet Reader
    firmware repository. A dependency update must be reviewed together with
    the adapter and storage changes it enables.
-2. The firmware checks run the PagePet core tests, the X3 build, and the
-   adapter gates below. Failed checks stop the merge and release.
+2. Land the PagePet core change on its `main` branch first. In PagePet Reader,
+   pin a commit that is already available from the PagePet remote. Run the
+   PagePet core tests, the X3 build and the simulator checks before publishing
+   the reader revision.
 3. On a passing change, review reader events, storage, display, lifecycle, and
    update-channel code. Test the candidate image on an X3 before marking it
    stable. A passing build cannot prove behavior on hardware.
@@ -33,10 +34,9 @@ reader project accepting a plugin or event hook.
 - A clean PagePet Reader firmware build for the X3 environment with the pinned
   PagePet revision compiled in. Compilation of a standalone PagePet library is
   not sufficient.
-- Adapter tests using simulated PagePet Reader events for TXT (and future book
-  formats): ordinary forward page, duplicate render, backward page, jump,
-  chapter boundary, book change, sleep/wake, and restart. The event stream
-  must yield the expected XP and save state.
+- Adapter tests using simulated TXT and EPUB events, including page turns,
+  jumps, book changes, sleep/wake, and restart. Verify the expected XP, daily
+  qualification and saved state.
 - Persistence tests with a fake storage layer: write failure, interrupted
   write, one corrupt slot, both corrupt slots, and migration from supported
   save versions. A failed write must leave the engine dirty.
@@ -46,8 +46,9 @@ reader project accepting a plugin or event hook.
 - A release artifact check for device identity, image size, version string,
   PagePet marker/version, checksum, and presence of the expected `.bin`.
 
-The adapter, persistence, and OTA gates become executable when those parts
-exist. Until then, their absence blocks a stable firmware release.
+The reader repository provides simulator checks and an X3 benchmark checklist.
+Run the checklist on hardware before marking a build stable. Apply the
+update-channel gate when a firmware updater is available.
 
 ## Website and installation
 

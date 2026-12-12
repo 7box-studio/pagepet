@@ -4,6 +4,16 @@
 
 PagePet is an independent project by 7box-studio. Reading helps a small pixel companion grow. In PagePet Reader, the companion has its own screen with a reading calendar, an adjustable daily goal, and unlockable accessories.
 
+## PagePet in the reader
+
+<p align="center">
+  <img src="docs/screenshots/pagepet-en.png" alt="PagePet dragon with a lantern and 3 of 5 pages read today" width="190">
+  <img src="docs/screenshots/pagepet-calendar-en.png" alt="Reading calendar with two completed days and a two-day streak" width="190">
+  <img src="docs/screenshots/pagepet-accessories-en.png" alt="Accessories with the lantern equipped and the book and glasses locked" width="190">
+</p>
+
+These are 528 × 792 screenshots from the PagePet Reader desktop simulator.
+
 ## Status
 
 This repository contains a device-independent C++ gameplay core. It validates page turns, tracks reading progress and achievements, derives levels and mood, and encodes a versioned save record. The core is integrated into the 7box-studio PagePet Reader firmware through a thin adapter. Device validation and a stable flashable firmware release are still pending.

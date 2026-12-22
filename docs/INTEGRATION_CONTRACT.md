@@ -40,6 +40,13 @@ the previous anchor. Invalid events still become the new anchor, allowing the
 reader to recover after a jump or book change. A redraw of the same logical
 page is ignored without moving the anchor.
 
+When a streak bookmark is available, pass true as the third argument on
+every turn and use the same flag for `activeStreak(day, bookmark_ready)`.
+The bonus expires on the first credited page after a missed day unless the
+bookmark covers the gap. The adapter consumes the bookmark only when the
+goal advances by exactly two calendar days from a previous active streak.
+Longer gaps start a new streak and leave the bookmark available.
+
 Pass the goal for the event's local day as the second argument to
 `onPageTurn(event, daily_goal)`. The default is five credited pages. Keep the
 goal fixed for the local day. PagePet Reader stores a changed goal on the

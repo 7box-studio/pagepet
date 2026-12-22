@@ -18,9 +18,13 @@ class CompanionEngine {
 
   /** @brief Credit an eligible forward page after the initial anchor event.
    * Keep daily_goal stable within a local day. Zero uses the default.
+   * Pass bookmark_ready on every turn to allow one missed day.
    *  @return True when a page earned XP.
    */
-  bool onPageTurn(const PageTurnEvent& event, uint16_t daily_goal = kDefaultDailyGoal);
+  bool onPageTurn(const PageTurnEvent& event, uint16_t daily_goal = kDefaultDailyGoal,
+                  bool bookmark_ready = false);
+  /** @brief Streak still eligible for a bonus on the given local day. */
+  uint16_t activeStreak(int32_t day, bool bookmark_ready = false) const;
   /** @brief Reset the page anchor and session count when reading begins.
    * Pass the current monotonic time so a changed session count can be flushed.
    */

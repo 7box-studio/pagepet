@@ -34,7 +34,14 @@ bool CompanionEngine::selectCharacter(CharacterClass character) {
   return true;
 }
 
-bool CompanionEngine::onPageTurn(const PageTurnEvent& event, uint16_t daily_goal) {
+uint16_t CompanionEngine::activeStreak(int32_t day, bool bookmark_ready) const {
+  const int32_t last = state_.last_qualified_day;
+  if (last < 0 || day < last) return 0;
+  return day - last <= (bookmark_ready ? 2 : 1) ? state_.streak_days : 0;
+}
+
+bool CompanionEngine::onPageTurn(const PageTurnEvent& event, uint16_t daily_goal,
+                                 bool bookmark_ready) {
   // A redraw of the current logical page is not a new reading anchor.
   if (has_anchor_ && event.book_id == anchor_book_ &&
       event.page_index == anchor_page_) return false;
@@ -64,15 +71,12 @@ bool CompanionEngine::onPageTurn(const PageTurnEvent& event, uint16_t daily_goal
         state_.last_read_day = event.local_day;
         state_.day_pages = 0;
       }
+      // Expire the bonus on the first credited page, even before today's goal.
+      state_.streak_days = activeStreak(event.local_day, bookmark_ready);
       incrementUnlessMax(state_.day_pages);
       if (state_.day_pages >= (daily_goal ? daily_goal : kDefaultDailyGoal) &&
           state_.last_qualified_day != event.local_day) {
-        state_.streak_days =
-            (state_.last_qualified_day == event.local_day - 1)
-                ? static_cast<uint16_t>(state_.streak_days == UINT16_MAX
-                                            ? UINT16_MAX
-                                            : state_.streak_days + 1)
-                : 1;
+        incrementUnlessMax(state_.streak_days);
         state_.last_qualified_day = event.local_day;
       }
     }

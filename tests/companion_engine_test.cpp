@@ -12,7 +12,32 @@ static PageTurnEvent turn(uint32_t page, uint32_t ms, int32_t day = 20000) {
   return {7, page, ms, 1728000000u + ms / 1000u, day, true, 23, 5};
 }
 
+static void testStreakGap(int gap, bool ready, bool continues) {
+  CompanionState saved;
+  saved.last_read_day = saved.last_qualified_day = 20000;
+  saved.streak_days = 7;
+  CompanionEngine engine;
+  engine.setState(saved);
+  const int32_t day = 20000 + gap;
+  assert(engine.activeStreak(day, ready) == (continues ? 7 : 0));
+  assert(!engine.onPageTurn(turn(0, 0, day), 2, ready));
+  assert(engine.state().streak_days == 7 && !engine.dirty());
+  assert(engine.onPageTurn(turn(1, 15000, day), 2, ready));
+  assert(engine.state().total_xp == (continues ? 14u : 10u));
+  assert(engine.state().last_qualified_day == 20000);
+  assert(engine.onPageTurn(turn(2, 30000, day), 2, ready));
+  assert(engine.state().streak_days == (continues ? 8 : 1));
+  assert(engine.state().total_xp == (continues ? 28u : 21u));
+  assert(engine.onPageTurn(turn(3, 45000, day), 2, false));
+  assert(engine.state().valid_pages == 3);
+  assert(engine.dirty() && !engine.flushDue(614999) && engine.flushDue(615000));
+}
+
 int main() {
+  testStreakGap(1, false, true);
+  testStreakGap(2, false, false);
+  testStreakGap(2, true, true);
+  testStreakGap(3, true, false);
   CompanionEngine engine;
   assert(engine.state().character_class == CharacterClass::Dragon);
   CompanionEngine selection;

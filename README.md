@@ -7,8 +7,8 @@ PagePet is an independent project by 7box-studio. Reading helps a small pixel co
 ## PagePet in the reader
 
 <p align="center">
-  <img src="docs/screenshots/pagepet-en.png" alt="PagePet dragon wearing a cap, glasses and a medal and holding a lantern" width="190">
-  <img src="docs/screenshots/pagepet-calendar-en.png" alt="Reading calendar with two completed days and a two-day streak" width="190">
+  <img src="docs/screenshots/pagepet-en.png" alt="PagePet dragon with 127 XP left to reach level 52" width="190">
+  <img src="docs/screenshots/pagepet-calendar-en.png" alt="Reading calendar with 12 pages read against a goal of 5" width="190">
   <img src="docs/screenshots/pagepet-accessories-en.png" alt="Accessories with an outfit preview on the dragon" width="190">
 </p>
 
@@ -28,7 +28,7 @@ PagePet Reader displays the companion in English and Russian. Gameplay saves con
 | --- | --- |
 | `companion_state` | Persistent state and page-turn event types |
 | `companion_engine` | Page validation, streaks, achievements, unsaved changes |
-| `progression` | Level and mood calculations |
+| `progression` | Level, XP remaining until the next level, and mood |
 | `state_codec` | Versioned save record and checksum validation |
 | `character_art` | Eight 16×16 monochrome character sprites and packed bitmap output |
 

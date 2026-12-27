@@ -11,15 +11,20 @@ uint16_t xpForNextLevel(uint8_t level) {
       std::ceil(160.0 + 120.0 * std::log2(static_cast<double>(level) + 1.0)));
 }
 
-uint8_t levelForXp(uint32_t total_xp) {
+LevelProgress levelProgressForXp(uint32_t total_xp) {
   uint8_t level = 1;
   while (level < 99) {
     const uint16_t threshold = xpForNextLevel(level);
-    if (total_xp < threshold) break;
+    if (total_xp < threshold)
+      return {level, static_cast<uint16_t>(total_xp), threshold};
     total_xp -= threshold;
     ++level;
   }
-  return level;
+  return {level, 0, 0};
+}
+
+uint8_t levelForXp(uint32_t total_xp) {
+  return levelProgressForXp(total_xp).level;
 }
 
 Mood moodAt(const CompanionState& state, uint32_t unix_seconds,

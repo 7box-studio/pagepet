@@ -71,6 +71,11 @@ Never mark the engine clean before storage confirms the complete record.
 
 ## UI and artwork
 
+Use `levelProgressForXp(engine.state().total_xp)` to show the current level,
+the fraction `earned / required` and the XP still needed via `remaining()`.
+XP beyond a threshold counts toward the new level. At level 99, `required`
+is zero. Show the maximum level and skip division. Lifetime XP keeps growing.
+
 The UI may read `engine.state()`, call `levelForXp()` and `moodAt()`, and use
 `renderCharacter()` for the selected fantasy sprite. Rendering must not mutate
 gameplay state. The current core has no text-resource layer; display strings

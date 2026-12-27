@@ -33,7 +33,31 @@ static void testStreakGap(int gap, bool ready, bool continues) {
   assert(engine.dirty() && !engine.flushDue(614999) && engine.flushDue(615000));
 }
 
+static void testLevelProgress() {
+  assert(xpForNextLevel(1) == 280);
+  uint32_t total = 0;
+  for (uint8_t level = 1; level < 99; ++level) {
+    const uint16_t cost = xpForNextLevel(level);
+    const auto start = levelProgressForXp(total);
+    assert(start.level == level && start.earned == 0);
+    assert(start.required == cost && start.remaining() == cost);
+    total += cost;
+    const auto last = levelProgressForXp(total - 1);
+    assert(last.level == level && last.earned == cost - 1);
+    assert(last.remaining() == 1 && levelForXp(total) == level + 1);
+  }
+  const auto carry = levelProgressForXp(287);
+  assert(carry.level == 2 && carry.earned == 7);
+  assert(carry.remaining() == xpForNextLevel(2) - 7);
+  for (uint32_t xp : {total, UINT32_MAX}) {
+    const auto cap = levelProgressForXp(xp);
+    assert(cap.level == 99 && cap.earned == 0 && cap.required == 0);
+    assert(cap.remaining() == 0);
+  }
+}
+
 int main() {
+  testLevelProgress();
   testStreakGap(1, false, true);
   testStreakGap(2, false, false);
   testStreakGap(2, true, true);
